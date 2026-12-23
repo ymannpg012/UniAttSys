@@ -1,4 +1,4 @@
-import { formatDateToday, getYear, getMonth, getDay } from "/scripts/common/tools.js";
+import { formatDateToday, getYear, getMonth, getDay, zerofyNumber } from "/scripts/common/tools.js";
 
 export function launchCalendarCreation(response, displayNode, userId){
 	
@@ -86,7 +86,8 @@ export function fetchTimeList(cycleStart, cycleEnd, cycleDuration, userId){
 	
 	let lowerCycleEnd = convertCycleEndToLowerLimit(cycleEnd);
 	
-	console.log(cycleEnd)
+	console.log(lowerCycleEnd)
+	console.log(cycleStart)
 	
 	$.ajax({
 		url: "/payroll/map",
@@ -117,6 +118,35 @@ function convertCycleEndToLowerLimit(cycleEnd){
 	let cycleEndYear = Number(cycleEnd.split('-')[0]);
 	let cycleEndMonth = Number(cycleEnd.split('-')[1]);
 	let cycleEndDay = Number(cycleEnd.split('-')[2]) + 1;
+	
+	let decemberValue = 12;
+	let octoberValue = 10;
+	
+	let currentMonthMaxDays = new Date(cycleEndYear, cycleEndMonth, 0).getDate();
+	
+	if(cycleEndDay > currentMonthMaxDays){
+		
+		cycleEndMonth = cycleEndMonth + 1
+		
+		if(cycleEndMonth < octoberValue){
+			cycleEndMonth = zerofyNumber(cycleEndMonth); 
+		}
+		
+		if(cycleEndMonth > decemberValue){
+			cycleEndMonth = zerofyNumber(1);
+		}
+		
+		cycleEndDay = zerofyNumber(1);
+		
+	}else{
+		cycleEndMonth = cycleEnd.split('-')[1];
+	}
+	
+	if(cycleEndDay < 10 && cycleEndDay !== "01"){
+		cycleEndDay = zerofyNumber(cycleEndDay);
+	}
+	
+	console.log(currentMonthMaxDays)
 	
 	return cycleEndYear + '-' + cycleEndMonth + '-' + cycleEndDay; 
 }

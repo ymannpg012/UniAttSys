@@ -59,6 +59,12 @@ export function formatDateToday(){
 	
 }
 
+export function zerofyNumber(number){
+	
+	return "0" + number;
+	
+}
+
 export function getMonth(date){
 	return Number(date.split('-')[1]);
 }
